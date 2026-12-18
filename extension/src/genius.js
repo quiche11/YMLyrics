@@ -1,6 +1,7 @@
 export const GENIUS_ORIGIN = "https://genius.com";
 export const GENIUS_API_PATH = "/api/search/multi";
 export const GENIUS_API_URL = `${GENIUS_ORIGIN}${GENIUS_API_PATH}`;
+export const GENIUS_RESULTS_PER_PAGE = 5;
 
 const MAX_QUERY_LENGTH = 240;
 const MAX_FIELD_LENGTH = 180;
@@ -190,10 +191,10 @@ export function buildSearchUrl(track) {
 }
 
 export function buildGeniusApiUrl(track) {
-  const url = new URL(GENIUS_API_PATH, GENIUS_ORIGIN);
-  url.searchParams.set("per_page", "10");
-  url.searchParams.set("q", buildSearchQuery(track));
-  return url.href;
+  // Genius' internal multi-search accepts per_page only from 1 to 5. Larger
+  // values return HTTP 422 ("Invalid per_page param"), so ask for the maximum.
+  const query = encodeURIComponent(buildSearchQuery(track));
+  return `${GENIUS_API_URL}?per_page=${GENIUS_RESULTS_PER_PAGE}&q=${query}`;
 }
 
 /**

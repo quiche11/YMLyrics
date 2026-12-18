@@ -68,15 +68,33 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
 
   if (url.pathname === "/api/search/multi") {
+    const rawQuery = url.search.match(/[?&]q=([^&]*)/)?.[1] ?? "";
     apiRequests.push({
       method: req.method,
       path: url.pathname,
       q: url.searchParams.get("q"),
+      rawQuery,
       perPage: url.searchParams.get("per_page"),
       userAgent: req.headers["user-agent"] ?? "",
     });
 
     if (apiDelayMs) await sleep(apiDelayMs);
+
+    // Genius' real internal multi-search accepts per_page only from 1 to 5.
+    // Mirror that validation so this regression is caught by the E2E suite.
+    const perPage = Number(url.searchParams.get("per_page"));
+    if (!Number.isInteger(perPage) || perPage < 1 || perPage > 5) {
+      res.writeHead(422, { "content-type": "application/json; charset=utf-8" });
+      res.end(
+        JSON.stringify({
+          meta: {
+            status: 422,
+            message: `Invalid per_page param.  Must be between 1 and 5.  You supplied: ${perPage}`,
+          },
+        }),
+      );
+      return;
+    }
 
     if (apiMode === "error") {
       res.writeHead(503, { "content-type": "text/plain; charset=utf-8" });
@@ -150,13 +168,13 @@ function buildTestExtension(port) {
   // song URLs stay on genius.com, exactly as in the production extension.
   const geniusPath = join(testExtensionDir, "src", "genius.js");
   const geniusSource = readFileSync(geniusPath, "utf8");
-  const endpointLine = "const url = new URL(GENIUS_API_PATH, GENIUS_ORIGIN);";
+  const endpointLine = "export const GENIUS_API_URL = `${GENIUS_ORIGIN}${GENIUS_API_PATH}`;";
   assert.ok(geniusSource.includes(endpointLine), "API endpoint anchor not found");
   writeFileSync(
     geniusPath,
     geniusSource.replace(
       endpointLine,
-      `const url = new URL("http://127.0.0.1:${port}/api/search/multi");`,
+      `export const GENIUS_API_URL = "http://127.0.0.1:${port}/api/search/multi";`,
     ),
     "utf8",
   );
@@ -370,7 +388,7 @@ try {
   await waitForButtonState(page, "ready");
   checkEqual((await buttonInfo(page)).disabled, false, "button unlocks again after opening a tab");
   checkEqual(apiRequests.at(-1).q, "Radiohead Creep", "Genius API is queried with artist and title");
-  checkEqual(apiRequests.at(-1).perPage, "10", "ten search hints are requested");
+  checkEqual(apiRequests.at(-1).perPage, "5", "the API requests the maximum allowed five search hints");
   checkEqual(apiRequests.at(-1).method, "GET", "search request uses GET");
   check(/Chrome/.test(apiRequests.at(-1).userAgent), "request comes from the browser network stack");
   await closeTab(serviceWorker, exactTab.id);

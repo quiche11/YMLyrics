@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   GENIUS_API_URL,
+  GENIUS_RESULTS_PER_PAGE,
   buildGeniusApiUrl,
   buildSearchQuery,
   buildSearchUrl,
@@ -244,12 +245,25 @@ test("sanitizes fields, builds artist+title query, and encodes URLs safely", () 
   const expectedApi = new URL(GENIUS_API_URL);
   assert.equal(api.origin + api.pathname, expectedApi.origin + expectedApi.pathname);
   assert.equal(api.searchParams.get("q"), "Кино Группа крови");
-  assert.equal(api.searchParams.get("per_page"), "10");
+  assert.equal(api.searchParams.get("per_page"), "5");
+  assert.ok(api.search.includes("%20"), "API query must encode spaces as %20");
 
   const long = sanitizeTrack({ title: "x".repeat(500), artist: "a".repeat(500) });
   assert.equal(Array.from(long.title).length, 180);
   assert.equal(Array.from(long.artist).length, 180);
   assert.equal(Array.from(buildSearchQuery(long)).length, 240);
+});
+
+test("requests at most five results because Genius rejects larger per_page values with HTTP 422", () => {
+  const url = buildGeniusApiUrl({ title: "Creep", artist: "Radiohead" });
+
+  assert.equal(
+    url,
+    "https://genius.com/api/search/multi?per_page=5&q=Radiohead%20Creep",
+  );
+  assert.equal(GENIUS_RESULTS_PER_PAGE, 5);
+  const perPage = Number(new URL(url).searchParams.get("per_page"));
+  assert.ok(perPage >= 1 && perPage <= 5);
 });
 
 test("resolveGeniusUrl returns a direct song URL on an exact API result", async () => {

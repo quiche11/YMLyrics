@@ -1,6 +1,6 @@
 {
   "name": "ymlyrics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "YMLyrics — a monochrome Genius lyrics button for the Yandex Music web player.",
   "license": "MIT",
