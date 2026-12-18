@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "YMLyrics"
+  },
+  "extensionDescription": {
+    "message": "Adds a Genius button to the Yandex Music player and finds lyrics for the current track."
+  },
+  "actionTitle": {
+    "message": "YMLyrics — find lyrics on Genius"
+  },
+  "buttonTooltip": {
+    "message": "Find lyrics for this song on Genius"
+  },
+  "buttonTooltipLoading": {
+    "message": "Searching Genius for lyrics…"
+  },
+  "buttonTooltipUnavailable": {
+    "message": "Select a track to find its lyrics"
+  },
+  "buttonTooltipError": {
+    "message": "Couldn’t open Genius. Try again."
+  }
+}

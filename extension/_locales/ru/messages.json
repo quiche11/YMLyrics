@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "YMLyrics"
+  },
+  "extensionDescription": {
+    "message": "Добавляет кнопку Genius в плеер Яндекс Музыки и ищет текст текущего трека."
+  },
+  "actionTitle": {
+    "message": "YMLyrics — найти текст на Genius"
+  },
+  "buttonTooltip": {
+    "message": "Найти текст этой песни на Genius"
+  },
+  "buttonTooltipLoading": {
+    "message": "Ищу текст на Genius…"
+  },
+  "buttonTooltipUnavailable": {
+    "message": "Выберите трек, чтобы найти текст"
+  },
+  "buttonTooltipError": {
+    "message": "Не удалось открыть Genius. Попробуйте ещё раз."
+  }
+}

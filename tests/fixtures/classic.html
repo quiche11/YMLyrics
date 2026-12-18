@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YMLyrics — тестовый классический плеер</title>
+    <link rel="stylesheet" href="/mock/player.css">
+  </head>
+  <body>
+    <main class="empty-state">Тестовая страница классического плеера</main>
+
+    <div class="mock-shell">
+      <section
+        class="mock-bar PlayerBar_root__mock PlayerBarDesktopWithBackgroundProgressBar_root__mock"
+        aria-label="Плеер"
+      >
+        <div class="track PlayerBarDesktopWithBackgroundProgressBar_info__mock">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="track-meta PlayerBarDesktopWithBackgroundProgressBar_infoCard__mock">
+            <a
+              class="track-title Meta_albumLink__mock"
+              id="track-title"
+              href="/album/1/track/1"
+              aria-label="Трек"
+            ></a>
+            <a
+              class="track-artist Meta_link__mock"
+              id="track-artist"
+              href="/artist/1"
+              aria-label="Артист"
+            ></a>
+          </div>
+        </div>
+
+        <div class="controls PlayerBarDesktopWithBackgroundProgressBar_sonata__mock">
+          <button class="icon-button" type="button" aria-label="В случайном порядке">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M4 20l17-17M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Предыдущая песня">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 5h2v14H6zM9 12l10-7v14z"/>
+            </svg>
+          </button>
+          <button class="icon-button play" type="button" aria-label="Воспроизведение">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5l11 7-11 7z"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Следующая песня">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Повтор">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Нравится">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 000-7.8z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="meta-group PlayerBarDesktopWithBackgroundProgressBar_meta__mock"
+          id="classic-meta"
+        >
+          <button class="icon-button" type="button" aria-label="Скачать трек">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Подарить подписку">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9h18v11H3zM12 9v11M3 9l2-5h5l2 5 2-5h5l2 5M12 9c-3 0-5-1-5-2.5S9 4 12 9zm0 0c3 0 5-1 5-2.5S15 4 12 9z"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Текст песни">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h16M4 10h12M4 15h16M4 20h9"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Очередь воспроизведения">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Настройки звука">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16M9 4v4M16 10v4M8 16v4"/>
+            </svg>
+          </button>
+          <div class="volume-root ChangeVolume_root__mock" id="classic-volume">
+            <div class="ChangeVolume_sliderContainer__mock">
+              <input type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Управление громкостью">
+            </div>
+            <button class="icon-button ChangeVolume_button__mock" type="button" aria-label="Выключить звук">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4zM16 9a5 5 0 010 6M19 6a9 9 0 010 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const demo = new URLSearchParams(location.search).has("demo");
+      if (demo) {
+        document.getElementById("track-title").textContent = "Midnight City";
+        document.getElementById("track-artist").textContent = "M83";
+        if ("mediaSession" in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: "Midnight City",
+            artist: "M83",
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

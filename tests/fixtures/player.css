@@ -1,0 +1,287 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: #f4f4f5;
+  background:
+    radial-gradient(900px 420px at 72% -10%, #22222d 0%, transparent 70%),
+    #0d0d10;
+}
+
+button {
+  font: inherit;
+}
+
+.mock-shell {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  left: 72px;
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 80px;
+  padding: 0 16px 0 12px;
+  overflow: visible;
+  background: #17171b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.track {
+  display: flex;
+  flex: 0 1 300px;
+  align-items: center;
+  gap: 12px;
+  min-width: 250px;
+}
+
+.cover {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 70% 24%, #fff3cc 0 7%, transparent 8%),
+    linear-gradient(135deg, #d8b16d 0%, #8d663b 38%, #2c2523 39%, #18181c 75%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.cover::before,
+.cover::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.cover::before {
+  right: -12px;
+  bottom: -22px;
+  width: 52px;
+  height: 52px;
+}
+
+.cover::after {
+  right: -3px;
+  bottom: -13px;
+  width: 34px;
+  height: 34px;
+}
+
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.track-title {
+  overflow: hidden;
+  color: #f5f5f7;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-title:empty::before {
+  color: #777782;
+  content: "Выберите трек";
+  font-weight: 500;
+}
+
+.track-artist {
+  overflow: hidden;
+  color: #a1a1ac;
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.icon-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #aaaab5;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.icon-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.icon-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.icon-button.play {
+  width: 36px;
+  height: 36px;
+  margin: 0 2px;
+  color: #111114;
+  background: #f5f5f7;
+}
+
+.icon-button.play:hover {
+  color: #111114;
+  background: #fff;
+}
+
+.icon-button.play svg {
+  width: 17px;
+  height: 17px;
+}
+
+.meta-group {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 8px 0 16px;
+}
+
+.volume-root {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: #aaaab5;
+}
+
+.volume-root input {
+  display: none;
+}
+
+.volume-root .icon-button {
+  width: 32px;
+  height: 32px;
+}
+
+.vibe-viewport {
+  position: relative;
+  width: 864px;
+  height: 240px;
+  margin: 32px auto;
+  overflow: hidden;
+  background: #111116;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+}
+
+.VibePlayerBar_root__mock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 768px;
+  margin: 46px 60px 0 36px;
+  overflow: visible;
+}
+
+.VibePlayerBar_progress__mock {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 4px;
+  height: 64px;
+  pointer-events: none;
+}
+
+.VibePlayerBar_progress__mock > * {
+  pointer-events: auto;
+}
+
+.vibe-timecode {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  color: #b8b8c2;
+  font-size: 13px;
+}
+
+.VibePlayerControls_root__mock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  margin-top: 20px;
+}
+
+.VibePlayerControls_root__mock .icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+.vibe-cover {
+  position: absolute;
+  top: -112px;
+  left: 336px;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 70% 24%, #fff3cc 0 7%, transparent 8%),
+    linear-gradient(135deg, #d8b16d 0%, #8d663b 38%, #2c2523 39%, #18181c 75%);
+}
+
+.empty-state {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: #8c8c96;
+  font-size: 18px;
+}

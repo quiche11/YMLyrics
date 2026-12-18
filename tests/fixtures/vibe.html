@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YMLyrics — тестовый Vibe-плеер</title>
+    <link rel="stylesheet" href="/mock/player.css">
+  </head>
+  <body>
+    <main class="empty-state">Тестовая страница Vibe-плеера</main>
+
+    <div class="vibe-viewport" id="vibe-viewport">
+      <section class="VibePlayerBar_root__mock" id="vibe-root" aria-label="Плеер">
+        <div class="vibe-cover" aria-hidden="true"></div>
+        <div class="VibePlayerBar_progress__mock" id="vibe-progress">
+          <div class="volume-root ChangeVolume_root__mock" id="vibe-volume">
+            <div class="ChangeVolume_sliderContainer__mock">
+              <input type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Управление громкостью">
+            </div>
+            <button class="icon-button ChangeVolume_button__mock" type="button" aria-label="Выключить звук">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4zM16 9a5 5 0 010 6M19 6a9 9 0 010 12"/>
+              </svg>
+            </button>
+          </div>
+          <button class="icon-button" type="button" aria-label="Не нравится">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 3h10v11l-5 7-1.2-.6a2 2 0 01-1-2.5L11 14H5a2 2 0 01-2-2.3l1-7A2 2 0 017 3zM17 3h4v11h-4"/>
+            </svg>
+          </button>
+          <div class="vibe-timecode" aria-hidden="true">00:00 / 00:00</div>
+          <button class="icon-button" type="button" aria-label="Нравится">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 000-7.8z"/>
+            </svg>
+          </button>
+          <div id="vibe-menu">
+            <button class="icon-button" type="button" aria-label="Контекстное меню">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="VibePlayerControls_root__mock">
+          <button class="icon-button" type="button" aria-label="Предыдущая песня">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 5h2v14H6zM9 12l10-7v14z"/>
+            </svg>
+          </button>
+          <button class="icon-button play" type="button" aria-label="Воспроизведение">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5l11 7-11 7z"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Следующая песня">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

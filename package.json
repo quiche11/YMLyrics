@@ -1,0 +1,21 @@
+{
+  "name": "ymlyrics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YMLyrics — a monochrome Genius lyrics button for the Yandex Music web player.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/genius.test.js tests/project.test.js",
+    "test:unit": "node --test tests/genius.test.js tests/project.test.js",
+    "test:e2e": "node tests/e2e/extension.e2e.mjs",
+    "logo": "node scripts/generate-logo.mjs",
+    "icons": "node scripts/render-icons.mjs",
+    "preview": "node scripts/render-preview.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

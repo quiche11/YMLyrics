@@ -1,0 +1,110 @@
+#ymlyrics-button.ymlyrics-button {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 32px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 0;
+  text-decoration: none;
+  text-transform: none;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+
+#ymlyrics-button.ymlyrics-button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+#ymlyrics-button.ymlyrics-button:not(:disabled):active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#ymlyrics-button.ymlyrics-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+#ymlyrics-button.ymlyrics-button[data-state="unavailable"] {
+  opacity: 0.36;
+  cursor: default;
+}
+
+#ymlyrics-button.ymlyrics-button[data-state="loading"] {
+  cursor: progress;
+}
+
+#ymlyrics-button .ymlyrics-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 52px;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+#ymlyrics-button .ymlyrics-logo path {
+  fill: currentColor;
+}
+
+#ymlyrics-button.ymlyrics-button[data-state="loading"] .ymlyrics-logo {
+  animation: ymlyrics-pulse 850ms ease-in-out infinite;
+}
+
+#ymlyrics-button.ymlyrics-button[data-layout="vibe"] {
+  position: absolute;
+  top: 8px;
+  right: -52px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+}
+
+#ymlyrics-button.ymlyrics-button[data-layout="vibe"] .ymlyrics-logo {
+  width: 42px;
+}
+
+@keyframes ymlyrics-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ymlyrics-button.ymlyrics-button {
+    transition: none;
+  }
+
+  #ymlyrics-button.ymlyrics-button[data-state="loading"] .ymlyrics-logo {
+    animation: none;
+    opacity: 0.6;
+  }
+}
