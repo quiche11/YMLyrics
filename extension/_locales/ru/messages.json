@@ -19,5 +19,17 @@
   },
   "buttonTooltipError": {
     "message": "Не удалось открыть Genius. Попробуйте ещё раз."
+  },
+  "artistButtonTooltip": {
+    "message": "Найти артиста на Genius"
+  },
+  "artistButtonLoading": {
+    "message": "Ищу артиста на Genius…"
+  },
+  "artistButtonUnavailable": {
+    "message": "Не удалось определить имя артиста"
+  },
+  "trackCardUnavailable": {
+    "message": "Не удалось прочитать данные трека"
   }
 }

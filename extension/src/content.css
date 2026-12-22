@@ -1,4 +1,4 @@
-#ymlyrics-button.ymlyrics-button {
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button {
   all: unset;
   position: relative;
   box-sizing: border-box;
@@ -6,14 +6,14 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 64px;
+  width: 32px;
   height: 32px;
   min-width: 0;
   margin: 0;
   padding: 0;
   overflow: visible;
   color: #fff;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.14);
   border: 0;
   border-radius: 999px;
   cursor: pointer;
@@ -29,47 +29,44 @@
     opacity 140ms ease;
 }
 
-#ymlyrics-button.ymlyrics-button:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.13);
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
-#ymlyrics-button.ymlyrics-button:not(:disabled):active {
-  background: rgba(255, 255, 255, 0.2);
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button:not(:disabled):active {
+  background: rgba(255, 255, 255, 0.31);
 }
 
-#ymlyrics-button.ymlyrics-button:focus-visible {
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
-#ymlyrics-button.ymlyrics-button[data-state="unavailable"] {
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button[data-state="unavailable"] {
   opacity: 0.36;
   cursor: default;
 }
 
-#ymlyrics-button.ymlyrics-button[data-state="loading"] {
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button[data-state="loading"] {
   cursor: progress;
 }
 
-#ymlyrics-button .ymlyrics-logo {
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button .ymlyrics-g {
   display: block;
   flex: 0 0 auto;
-  width: 52px;
-  max-width: none;
-  height: auto;
   margin: 0;
   padding: 0;
-  overflow: visible;
-  color: inherit;
-  fill: currentColor;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
   pointer-events: none;
+  user-select: none;
 }
 
-#ymlyrics-button .ymlyrics-logo path {
-  fill: currentColor;
-}
-
-#ymlyrics-button.ymlyrics-button[data-state="loading"] .ymlyrics-logo {
+:is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button[data-state="loading"] .ymlyrics-g {
   animation: ymlyrics-pulse 850ms ease-in-out infinite;
 }
 
@@ -83,8 +80,35 @@
   margin: 0;
 }
 
-#ymlyrics-button.ymlyrics-button[data-layout="vibe"] .ymlyrics-logo {
-  width: 42px;
+#ymlyrics-button.ymlyrics-button[data-layout="vibe"] .ymlyrics-g {
+  font-size: 27px;
+}
+
+#ymlyrics-artist-button.ymlyrics-button {
+  width: 40px;
+  height: 40px;
+}
+
+#ymlyrics-artist-button.ymlyrics-button .ymlyrics-g {
+  font-size: 22px;
+}
+
+#ymlyrics-track-button.ymlyrics-button {
+  width: var(--ymlyrics-size, 40px);
+  height: var(--ymlyrics-size, 40px);
+}
+
+#ymlyrics-track-button.ymlyrics-button .ymlyrics-g {
+  font-size: calc(var(--ymlyrics-size, 40px) * 0.55);
+}
+
+[data-ymlyrics-artist-row] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  align-content: center !important;
+  column-gap: 12px !important;
+  row-gap: 12px !important;
 }
 
 @keyframes ymlyrics-pulse {
@@ -99,11 +123,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ymlyrics-button.ymlyrics-button {
+  :is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button {
     transition: none;
   }
 
-  #ymlyrics-button.ymlyrics-button[data-state="loading"] .ymlyrics-logo {
+  :is(#ymlyrics-button, #ymlyrics-artist-button, #ymlyrics-track-button).ymlyrics-button[data-state="loading"] .ymlyrics-g {
     animation: none;
     opacity: 0.6;
   }

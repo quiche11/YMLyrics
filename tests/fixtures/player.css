@@ -285,3 +285,390 @@ button {
   color: #8c8c96;
   font-size: 18px;
 }
+
+.artist-page {
+  max-width: 1200px;
+  padding: 28px 32px 140px;
+  margin: 0 auto;
+}
+
+.artist-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 44px 32px 34px;
+  background:
+    linear-gradient(118deg, rgba(92, 73, 53, 0.92), rgba(32, 29, 27, 0.98) 68%),
+    #1e1c1a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 28px;
+}
+
+.artist-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 204px;
+  height: 204px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 36%, #e2c6a8 0 17%, transparent 18%),
+    radial-gradient(circle at 50% 28%, #3c4a36 0 25%, transparent 26%),
+    linear-gradient(160deg, #79816b 0%, #2c362b 55%, #172018 100%);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.artist-avatar::after {
+  position: absolute;
+  right: 22%;
+  bottom: -15%;
+  left: 22%;
+  height: 54%;
+  content: "";
+  background: linear-gradient(180deg, #445043, #1a211a);
+  border-radius: 50% 50% 0 0;
+}
+
+.artist-copy {
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.artist-kicker {
+  margin-bottom: 2px;
+  color: #c9c3bb;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.artist-name {
+  margin: 0;
+  color: #f7f5f2;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 58px;
+  letter-spacing: -0.03em;
+}
+
+.artist-listeners {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 12px;
+  margin-top: 10px;
+  color: #f1eee8;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.artist-listeners::before {
+  width: 10px;
+  height: 10px;
+  content: "";
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.artist-row {
+  display: grid;
+  grid-template-columns: 117px 143px 117px 40px 40px 40px;
+  column-gap: 12px;
+  row-gap: 32px;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 24px;
+}
+
+.artist-pill,
+.artist-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  color: #f5f5f7;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.14);
+  border: 0;
+  border-radius: 999px;
+}
+
+.artist-pill.primary {
+  color: #161412;
+  background: #f2ede5;
+}
+
+.artist-round {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.artist-round svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.artist-round-wrap {
+  width: 40px;
+  height: 40px;
+}
+
+.track-modal-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(15, 15, 18, 0.98) 0 52%, rgba(11, 11, 14, 0.96) 52%),
+    #0d0d10;
+}
+
+.track-modal-page::before {
+  position: fixed;
+  top: 110px;
+  left: 72px;
+  width: 520px;
+  height: 520px;
+  color: #f5f5f7;
+  font-size: 70px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: pre-line;
+  content: "фристайл\\A пакет";
+}
+
+.TrackModal_root__mock {
+  position: fixed;
+  top: 26px;
+  right: 36px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: 430px;
+  height: min(706px, calc(100vh - 120px));
+  overflow: auto;
+  color: #f4f4f5;
+  background: #1b1b1f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.modal-scroll {
+  padding: 20px 24px 24px;
+}
+
+.TrackModal_header__mock {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-kicker {
+  margin-bottom: 4px;
+  color: #9696a1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modal-title {
+  min-width: 0;
+}
+
+.modal-title-wrap {
+  min-width: 0;
+}
+
+.modal-title h1 {
+  margin: 0;
+  color: #f5f5f7;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.02em;
+}
+
+.modal-title h1 span {
+  color: #d8d8dd;
+}
+
+.modal-title h1 span.version {
+  color: #8f8f9b;
+}
+
+.modal-artists {
+  margin-top: 7px;
+  overflow: hidden;
+  color: #9898a4;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-artists a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.modal-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #d5d5dd;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.09);
+  border: 0;
+  border-radius: 50%;
+}
+
+.TrackModalControls_root__mock {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.TrackModalControls_controlsContainer__mock {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+}
+
+.track-controls-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 16px;
+  color: #f5f5f7;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.11);
+  border: 0;
+  border-radius: 999px;
+}
+
+.track-controls-button.round {
+  width: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.track-controls-button svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.TrackModalControls_menuWrapper__mock {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.modal-section-title {
+  margin: 26px 0 12px;
+  color: #f4f4f6;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.modal-album {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-album-art {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  background:
+    conic-gradient(from 40deg at 50% 55%, #080808, #3c3c36, #0a0a0a, #252521, #080808);
+  border-radius: 10px;
+}
+
+.modal-album-name {
+  color: #f5f5f7;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-album-meta {
+  margin-top: 2px;
+  color: #92929e;
+  font-size: 13px;
+}
+
+.modal-lyrics {
+  color: #b0b0ba;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+@media (max-width: 600px) {
+  .mock-shell {
+    display: none;
+  }
+
+  .TrackModal_root__mock {
+    top: 0;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal-scroll {
+    padding: 18px 20px 24px;
+  }
+
+  .TrackModalControls_controlsContainer__mock .track-controls-button {
+    height: 64px;
+    min-width: 64px;
+    font-size: 16px;
+  }
+
+  .TrackModalControls_controlsContainer__mock .track-controls-button.round {
+    width: 64px;
+  }
+
+  .TrackModalControls_menuWrapper__mock {
+    width: 64px;
+    height: 64px;
+  }
+
+  .TrackModalControls_menuWrapper__mock .track-controls-button.round {
+    width: 64px;
+    height: 64px;
+  }
+
+  .track-modal-page::before {
+    display: none;
+  }
+}

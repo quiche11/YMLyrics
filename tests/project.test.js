@@ -29,7 +29,7 @@ test("content scripts only match Yandex Music domains and use the least access",
   assert.ok(matches.every((pattern) => pattern.startsWith("https://music.yandex.")));
   assert.ok(matches.includes("https://music.yandex.ru/*"));
   assert.ok(matches.includes("https://music.yandex.com/*"));
-  assert.deepEqual(js, ["src/logo.js", "src/content.js"]);
+  assert.deepEqual(js, ["src/content.js"]);
   assert.deepEqual(css, ["src/content.css"]);
 });
 
@@ -69,6 +69,8 @@ test("documentation files needed for a public repository are present", () => {
     ".editorconfig",
     ".github/workflows/ci.yml",
     "docs/preview.png",
+    "docs/preview-artist.png",
+    "docs/preview-track.png",
     "docs/icon.svg",
     "docs/genius-wordmark.svg",
   ]) {

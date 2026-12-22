@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YMLyrics — тестовая карточка трека</title>
+    <link rel="stylesheet" href="/mock/player.css">
+  </head>
+  <body>
+    <main class="track-modal-page" aria-label="Страница альбома"></main>
+
+    <div class="TrackModal_root__mock" id="track-modal" role="dialog" aria-label="Трек">
+      <div class="modal-scroll">
+        <header class="TrackModal_header__mock">
+          <div class="modal-title-wrap">
+            <div class="modal-kicker">Трек</div>
+            <div class="modal-title TrackModalTitle_title__mock" id="modal-title">
+              <h1><span id="modal-title-main">Creep</span><span class="version" id="modal-title-version"></span></h1>
+            </div>
+          </div>
+          <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+        </header>
+
+        <div class="modal-artists TrackModalTitle_meta__mock" id="modal-artists">
+          <a href="/artist/1">Radiohead</a>
+        </div>
+
+        <div class="TrackModalControls_root__mock">
+          <div class="TrackModalControls_controlsContainer__mock" id="track-controls">
+            <button class="track-controls-button" type="button" aria-label="Воспроизведение">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              Слушать
+            </button>
+            <button class="track-controls-button round" type="button" aria-label="Нравится">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 000-7.8z"/>
+              </svg>
+            </button>
+            <div class="TrackModalControls_menuWrapper__mock">
+              <button class="track-controls-button round" type="button" aria-label="Контекстное меню">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="modal-section-title">Альбом</h2>
+        <div class="modal-album">
+          <div class="modal-album-art" aria-hidden="true"></div>
+          <div>
+            <div class="modal-album-name">Тестовый альбом</div>
+            <div class="modal-album-meta">11 треков</div>
+          </div>
+        </div>
+
+        <h2 class="modal-section-title">Текст</h2>
+        <div class="modal-lyrics">
+          Это тестовая карточка трека.<br>
+          Здесь расширение добавляет кнопку G для поиска текста на Genius.
+        </div>
+      </div>
+    </div>
+
+    <div class="mock-shell">
+      <section class="mock-bar PlayerBar_root__mock" aria-label="Плеер">
+        <div class="track">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="track-meta">
+            <a class="track-title" id="track-title" href="/album/2/track/2">Player Song</a>
+            <a class="track-artist" id="track-artist" href="/artist/2">Player Artist</a>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="icon-button play" type="button" aria-label="Воспроизведение">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+        <div class="meta-group PlayerBarDesktopWithBackgroundProgressBar_meta__mock" id="modal-player-meta">
+          <button class="icon-button" type="button" aria-label="Очередь воспроизведения">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>
+            </svg>
+          </button>
+          <div class="volume-root ChangeVolume_root__mock" id="modal-volume">
+            <div class="ChangeVolume_sliderContainer__mock">
+              <input type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Управление громкостью">
+            </div>
+            <button class="icon-button ChangeVolume_button__mock" type="button" aria-label="Выключить звук">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4zM16 9a5 5 0 010 6M19 6a9 9 0 010 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

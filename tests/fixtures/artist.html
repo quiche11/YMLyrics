@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YMLyrics — тестовая страница артиста</title>
+    <link rel="stylesheet" href="/mock/player.css">
+  </head>
+  <body>
+    <main class="artist-page">
+      <section class="artist-card PageHeaderArtist_root__mock" aria-label="Артист">
+        <div class="artist-avatar" aria-hidden="true"></div>
+        <div class="artist-copy">
+          <div class="artist-kicker">Исполнитель</div>
+          <h1 class="artist-name" id="artist-name">1337</h1>
+          <div class="artist-listeners">79 060 слушателей в месяц</div>
+
+          <div class="artist-row PageHeaderArtist_controls__mock" id="artist-row">
+            <button class="artist-pill primary" type="button" aria-label="Воспроизведение">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="margin-right: 7px">
+                <path d="M8 5l11 7-11 7z"/>
+              </svg>
+              Слушать
+            </button>
+            <button class="artist-pill" type="button">Распаковка 2026</button>
+            <button class="artist-pill" type="button" aria-label="Запустить трейлер">Трейлер</button>
+            <button class="artist-round" type="button" aria-label="Нравится">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 000-7.8z"/>
+              </svg>
+            </button>
+            <div class="artist-round-wrap">
+              <button class="artist-round" type="button" aria-label="Поддержать донатом">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>
+                </svg>
+              </button>
+            </div>
+            <div class="artist-round-wrap" id="artist-menu-wrapper">
+              <button class="artist-round" type="button" aria-label="Контекстное меню">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="mock-shell">
+      <section class="mock-bar PlayerBar_root__mock" aria-label="Плеер">
+        <div class="track">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="track-meta">
+            <a class="track-title" id="track-title" href="/album/1/track/1">Player Song</a>
+            <a class="track-artist" id="track-artist" href="/artist/1">Player Artist</a>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="icon-button play" type="button" aria-label="Воспроизведение">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+        <div class="meta-group PlayerBarDesktopWithBackgroundProgressBar_meta__mock" id="artist-player-meta">
+          <button class="icon-button" type="button" aria-label="Очередь воспроизведения">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>
+            </svg>
+          </button>
+          <div class="volume-root ChangeVolume_root__mock" id="classic-volume">
+            <div class="ChangeVolume_sliderContainer__mock">
+              <input type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Управление громкостью">
+            </div>
+            <button class="icon-button ChangeVolume_button__mock" type="button" aria-label="Выключить звук">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4zM16 9a5 5 0 010 6M19 6a9 9 0 010 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

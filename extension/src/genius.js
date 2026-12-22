@@ -7,6 +7,7 @@ const MAX_QUERY_LENGTH = 240;
 const MAX_FIELD_LENGTH = 180;
 const REQUEST_TIMEOUT_MS = 6500;
 const SEARCH_SECTIONS = new Set(["top_hit", "song"]);
+const ARTIST_SEARCH_SECTIONS = new Set(["top_hit", "artist"]);
 const ARTIST_BOUNDARY =
   /\s*(?:,|;|\bfeat\.?\b|\bft\.?\b|\bfeaturing\b|\bx\b|×)\s*/iu;
 
@@ -170,6 +171,68 @@ export function findExactMatch(track, payload) {
   return null;
 }
 
+function isArtistHit(sectionType, hit) {
+  return (
+    ARTIST_SEARCH_SECTIONS.has(sectionType) &&
+    hit?.type === "artist" &&
+    hit?.result &&
+    hit.result._type === "artist"
+  );
+}
+
+export function collectArtistCandidates(payload) {
+  const sections = payload?.response?.sections;
+  if (!Array.isArray(sections)) return [];
+
+  const candidates = [];
+  const seen = new Set();
+
+  for (const section of sections) {
+    if (
+      !section ||
+      !ARTIST_SEARCH_SECTIONS.has(section.type) ||
+      !Array.isArray(section.hits)
+    ) {
+      continue;
+    }
+
+    for (const hit of section.hits) {
+      if (!isArtistHit(section.type, hit)) continue;
+
+      const artist = hit.result;
+      if (typeof artist.name !== "string" || !artist.name.trim()) continue;
+
+      const id = artist.id ?? artist.url;
+      if (id != null) {
+        if (seen.has(id)) continue;
+        seen.add(id);
+      }
+
+      if (safeGeniusUrl(artist.url)) candidates.push(artist);
+    }
+  }
+
+  return candidates;
+}
+
+export function sanitizeArtistName(input) {
+  return clip(cleanSpaces(input), MAX_FIELD_LENGTH);
+}
+
+export function findExactArtist(artistName, payload) {
+  const wanted = normalizeForCompare(sanitizeArtistName(artistName));
+  if (!wanted) return null;
+
+  for (const artist of collectArtistCandidates(payload)) {
+    if (normalizeForCompare(artist.name) !== wanted) continue;
+
+    const url = safeGeniusUrl(artist.url);
+    if (url) return { ...artist, url };
+  }
+
+  return null;
+}
+
 export function sanitizeTrack(input) {
   return {
     title: clip(cleanSpaces(input?.title), MAX_FIELD_LENGTH),
@@ -190,11 +253,50 @@ export function buildSearchUrl(track) {
   return url.href;
 }
 
+function buildApiUrlForQuery(query) {
+  return `${GENIUS_API_URL}?per_page=${GENIUS_RESULTS_PER_PAGE}&q=${query}`;
+}
+
 export function buildGeniusApiUrl(track) {
   // Genius' internal multi-search accepts per_page only from 1 to 5. Larger
   // values return HTTP 422 ("Invalid per_page param"), so ask for the maximum.
-  const query = encodeURIComponent(buildSearchQuery(track));
-  return `${GENIUS_API_URL}?per_page=${GENIUS_RESULTS_PER_PAGE}&q=${query}`;
+  return buildApiUrlForQuery(encodeURIComponent(buildSearchQuery(track)));
+}
+
+export function buildArtistSearchUrl(artist) {
+  const name = sanitizeArtistName(artist);
+  const url = new URL("/search", GENIUS_ORIGIN);
+  if (name) url.searchParams.set("q", name);
+  return url.href;
+}
+
+export function buildGeniusArtistApiUrl(artist) {
+  return buildApiUrlForQuery(encodeURIComponent(sanitizeArtistName(artist)));
+}
+
+async function fetchSearchPayload(apiUrl, fetchImpl, timeoutMs) {
+  let timer;
+  try {
+    const controller = new AbortController();
+    timer = setTimeout(() => controller.abort(), timeoutMs);
+    const response = await fetchImpl(apiUrl, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      credentials: "include",
+      cache: "no-store",
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      return { ok: false, reason: "http-error" };
+    }
+
+    return { ok: true, payload: await response.json() };
+  } catch {
+    return { ok: false, reason: "network-error" };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 /**
@@ -218,31 +320,52 @@ export async function resolveGeniusUrl(
     return { url: fallback, exact: false, reason: "network-error" };
   }
 
-  let timer;
-  try {
-    const controller = new AbortController();
-    timer = setTimeout(() => controller.abort(), timeoutMs);
-    const response = await fetchImpl(buildGeniusApiUrl(clean), {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      credentials: "include",
-      cache: "no-store",
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      return { url: fallback, exact: false, reason: "http-error" };
-    }
-
-    const payload = await response.json();
-    const match = findExactMatch(clean, payload);
-    if (match) {
-      return { url: match.url, exact: true, reason: "exact" };
-    }
-    return { url: fallback, exact: false, reason: "no-exact-match" };
-  } catch {
-    return { url: fallback, exact: false, reason: "network-error" };
-  } finally {
-    if (timer) clearTimeout(timer);
+  const result = await fetchSearchPayload(
+    buildGeniusApiUrl(clean),
+    fetchImpl,
+    timeoutMs,
+  );
+  if (!result.ok) {
+    return { url: fallback, exact: false, reason: result.reason };
   }
+
+  const match = findExactMatch(clean, result.payload);
+  if (match) {
+    return { url: match.url, exact: true, reason: "exact" };
+  }
+  return { url: fallback, exact: false, reason: "no-exact-match" };
+}
+
+/**
+ * Search Genius for an artist page whose name exactly matches. A missing
+ * artist, no exact match or any request failure falls back to artist search.
+ */
+export async function resolveGeniusArtistUrl(
+  artist,
+  { fetchImpl = globalThis.fetch, timeoutMs = REQUEST_TIMEOUT_MS } = {},
+) {
+  const clean = sanitizeArtistName(artist);
+  const fallback = buildArtistSearchUrl(clean);
+
+  if (!clean) {
+    return { url: fallback, exact: false, reason: "missing-artist" };
+  }
+  if (typeof fetchImpl !== "function") {
+    return { url: fallback, exact: false, reason: "network-error" };
+  }
+
+  const result = await fetchSearchPayload(
+    buildGeniusArtistApiUrl(clean),
+    fetchImpl,
+    timeoutMs,
+  );
+  if (!result.ok) {
+    return { url: fallback, exact: false, reason: result.reason };
+  }
+
+  const match = findExactArtist(clean, result.payload);
+  if (match) {
+    return { url: match.url, exact: true, reason: "exact" };
+  }
+  return { url: fallback, exact: false, reason: "no-exact-match" };
 }

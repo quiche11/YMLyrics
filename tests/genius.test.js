@@ -3,14 +3,20 @@ import assert from "node:assert/strict";
 import {
   GENIUS_API_URL,
   GENIUS_RESULTS_PER_PAGE,
+  buildArtistSearchUrl,
+  buildGeniusArtistApiUrl,
   buildGeniusApiUrl,
   buildSearchQuery,
   buildSearchUrl,
+  collectArtistCandidates,
   collectSongCandidates,
+  findExactArtist,
   findExactMatch,
   normalizeForCompare,
+  resolveGeniusArtistUrl,
   resolveGeniusUrl,
   safeGeniusUrl,
+  sanitizeArtistName,
   sanitizeTrack,
 } from "../extension/src/genius.js";
 
@@ -47,6 +53,20 @@ function songSection(...songs) {
   return { type: "song", hits: songs.map(hit) };
 }
 
+function artist(id, name, overrides = {}) {
+  return {
+    _type: "artist",
+    id,
+    name,
+    url: overrides.url ?? `https://genius.com/artists/${encodeURIComponent(name)}`,
+    ...overrides,
+  };
+}
+
+function artistSection(...artists) {
+  return { type: "artist", hits: artists.map(hit) };
+}
+
 function jsonResponse(payload, ok = true, status = 200) {
   return {
     ok,
@@ -76,6 +96,21 @@ const creepPayload = payloadWith(
     song(8563326, "Creep", "Genius Deutsche Übersetzungen"),
   ),
   { type: "lyric", hits: [hit(song(1, "Creep", "Radiohead"))] },
+);
+
+const artist1337Payload = payloadWith(
+  topHit(
+    artist(501, "1337"),
+    { _type: "user", id: 9001, name: "1337ex", url: "https://genius.com/1337ex" },
+    song(109096, "Creep", "Radiohead"),
+  ),
+  artistSection(
+    artist(501, "1337"),
+    artist(502, "1337HORD13Z"),
+    artist(503, "1337likes"),
+    artist(501, "1337"),
+  ),
+  { type: "user", hits: [hit(artist(9002, "1337TOX"))] },
 );
 
 test("normalizes only presentation differences", () => {
@@ -373,4 +408,120 @@ test("resolveGeniusUrl does not call the API without both title and artist", asy
   assert.equal(noTitle.reason, "missing-title");
   assert.equal(noArtist.reason, "missing-artist");
   assert.equal(noArtist.url, "https://genius.com/search?q=Creep");
+});
+
+test("collects only artist hits, deduplicates them, and finds an exact artist", () => {
+  const candidates = collectArtistCandidates(artist1337Payload);
+  assert.deepEqual(
+    candidates.map((item) => item.id),
+    [501, 502, 503],
+  );
+
+  const match = findExactArtist("  1337  ", artist1337Payload);
+  assert.equal(match.id, 501);
+  assert.equal(match.url, "https://genius.com/artists/1337");
+  assert.equal(findExactArtist("1337HORD13Z", artist1337Payload)?.id, 502);
+  assert.equal(findExactArtist("133", artist1337Payload), null);
+  assert.equal(findExactArtist("1337ex", artist1337Payload), null);
+});
+
+test("artist matching normalizes case, punctuation and diacritics", () => {
+  const payload = payloadWith(artistSection(artist(60, "Beyonce"), artist(61, "Rock and Roll")));
+
+  assert.equal(findExactArtist("BEYONCÉ", payload)?.id, 60);
+  assert.equal(findExactArtist("Rock & Roll", payload)?.id, 61);
+  assert.equal(findExactArtist("Beyoncé (Live)", payload), null);
+});
+
+test("artist matching skips candidates with unsafe URLs", () => {
+  const payload = payloadWith(
+    artistSection(
+      artist(70, "Artist", { url: "http://genius.com/artists/Artist" }),
+      artist(71, "Artist", { url: "https://genius.com.evil.example/artists/Artist" }),
+    ),
+  );
+  assert.deepEqual(collectArtistCandidates(payload), []);
+  assert.equal(findExactArtist("Artist", payload), null);
+});
+
+test("builds artist search and API URLs with the shared five-result limit", () => {
+  assert.equal(sanitizeArtistName("  Кино  "), "Кино");
+  assert.equal(sanitizeArtistName(null), "");
+
+  const search = new URL(buildArtistSearchUrl("Кино"));
+  assert.equal(search.origin + search.pathname, "https://genius.com/search");
+  assert.equal(search.searchParams.get("q"), "Кино");
+
+  const api = new URL(buildGeniusArtistApiUrl("Tyler The Creator"));
+  assert.equal(api.origin + api.pathname, "https://genius.com/api/search/multi");
+  assert.equal(api.searchParams.get("q"), "Tyler The Creator");
+  assert.equal(api.searchParams.get("per_page"), "5");
+  assert.ok(api.search.includes("Tyler%20The%20Creator"));
+});
+
+test("resolveGeniusArtistUrl returns a direct artist page on an exact result", async () => {
+  let calledWith;
+  const result = await resolveGeniusArtistUrl("1337", {
+    fetchImpl: async (url, init) => {
+      calledWith = { url, init };
+      return jsonResponse(artist1337Payload);
+    },
+  });
+
+  assert.deepEqual(result, {
+    url: "https://genius.com/artists/1337",
+    exact: true,
+    reason: "exact",
+  });
+  assert.equal(calledWith.url, buildGeniusArtistApiUrl("1337"));
+  assert.equal(calledWith.init.method, "GET");
+  assert.equal(calledWith.init.credentials, "include");
+  assert.equal(calledWith.init.cache, "no-store");
+  assert.equal(calledWith.init.headers.Accept, "application/json");
+});
+
+test("resolveGeniusArtistUrl falls back to artist search for missing or non-exact artists", async () => {
+  const expected = "https://genius.com/search?q=Unknown+Artist+404";
+  const noMatch = await resolveGeniusArtistUrl("Unknown Artist 404", {
+    fetchImpl: async () => jsonResponse(artist1337Payload),
+  });
+  assert.deepEqual(noMatch, {
+    url: expected,
+    exact: false,
+    reason: "no-exact-match",
+  });
+
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return jsonResponse(artist1337Payload);
+  };
+  const empty = await resolveGeniusArtistUrl("   ", { fetchImpl });
+  assert.equal(empty.exact, false);
+  assert.equal(empty.reason, "missing-artist");
+  assert.equal(empty.url, "https://genius.com/search");
+  assert.equal(calls, 0);
+});
+
+test("resolveGeniusArtistUrl falls back on HTTP, JSON and network errors", async () => {
+  const name = "1337";
+  const expected = buildArtistSearchUrl(name);
+
+  const forbidden = await resolveGeniusArtistUrl(name, {
+    fetchImpl: async () => jsonResponse({}, false, 403),
+  });
+  assert.deepEqual(forbidden, {
+    url: expected,
+    exact: false,
+    reason: "http-error",
+  });
+
+  const offline = await resolveGeniusArtistUrl(name, {
+    fetchImpl: async () => {
+      throw new TypeError("Failed to fetch");
+    },
+  });
+  assert.equal(offline.exact, false);
+  assert.equal(offline.reason, "network-error");
+  assert.equal(offline.url, expected);
 });

@@ -33,5 +33,6 @@ npm run test:e2e
   покрывайте тестами.
 - Для изменений внешнего вида приложите скриншот кнопки на тестовом стенде
   `tests/fixtures/classic.html` (или опишите, что изменилось).
-- После изменения `docs/genius-wordmark.svg` выполните `npm run logo`, а
-  после изменения исходника иконки — `npm run icons`.
+- После изменения `docs/genius-wordmark.svg` или `scripts/render-icons.mjs`
+  выполните `npm run icons`; после изменения макетов в `tests/fixtures/`
+  переснимите превью командой `npm run preview`.

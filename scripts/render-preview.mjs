@@ -54,30 +54,60 @@ try {
   browser = await launchChrome({
     headless: true,
     width: 1600,
-    height: 176,
+    height: 900,
     extensions: [testExtensionDir],
-    extraArgs: ["--allow-file-access-from-files"],
   });
   const page = await browser.newPage();
-  await page.send("Emulation.setDeviceMetricsOverride", {
+
+  async function render({ fileName, url, width, height, selector, prepare }) {
+    await page.send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await page.navigate(`${origin}/mock/${url}`, { settle: 700 });
+    await page.waitFor(
+      `document.querySelector(${JSON.stringify(selector)})?.dataset.state === "ready"`,
+      { timeout: 6000 },
+    );
+    if (prepare) await page.evaluate(prepare);
+    await sleep(250);
+    const outputPath = join(root, "docs", fileName);
+    await page.screenshot(outputPath);
+    console.log(`Rendered ${outputPath}`);
+  }
+
+  await render({
+    fileName: "preview.png",
+    url: "classic.html?demo=1",
     width: 1600,
     height: 176,
-    deviceScaleFactor: 1,
-    mobile: false,
+    selector: "#ymlyrics-button",
+    prepare: `(() => {
+      document.querySelector("main").style.display = "none";
+      document.body.style.background = "#0c0c10";
+      return true;
+    })()`,
   });
-  await page.navigate(`${origin}/mock/classic.html?demo=1`, { settle: 900 });
-  await page.waitFor(
-    'document.querySelector("#ymlyrics-button")?.dataset.state === "ready"',
-    { timeout: 6000 },
-  );
-  await page.evaluate(`(() => {
-    document.querySelector("main").style.display = "none";
-    document.body.style.background = "#0c0c10";
-    return true;
-  })()`);
-  await sleep(250);
-  await page.screenshot(join(root, "docs", "preview.png"));
-  console.log(`Rendered ${join(root, "docs", "preview.png")}`);
+  await render({
+    fileName: "preview-artist.png",
+    url: "artist.html",
+    width: 1116,
+    height: 360,
+    selector: "#ymlyrics-artist-button",
+    prepare: `(() => {
+      document.querySelector(".mock-shell").style.display = "none";
+      return true;
+    })()`,
+  });
+  await render({
+    fileName: "preview-track.png",
+    url: "track-modal.html",
+    width: 460,
+    height: 781,
+    selector: "#ymlyrics-track-button",
+  });
 } finally {
   if (browser) await browser.close();
   await new Promise((resolveClose) => server.close(resolveClose));

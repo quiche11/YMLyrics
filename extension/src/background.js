@@ -1,11 +1,16 @@
-import { resolveGeniusUrl, sanitizeTrack } from "./genius.js";
+import {
+  resolveGeniusArtistUrl,
+  resolveGeniusUrl,
+  sanitizeArtistName,
+  sanitizeTrack,
+} from "./genius.js";
 
 const LOOKUP_MESSAGE = "ymlyrics:lookup";
+const ARTIST_LOOKUP_MESSAGE = "ymlyrics:lookup-artist";
 const TRIGGER_MESSAGE = "ymlyrics:trigger";
 const YANDEX_MUSIC_HOME = "https://music.yandex.ru/";
 
-async function openGenius(track) {
-  const result = await resolveGeniusUrl(track);
+async function openResolvedTab(result) {
   const tab = await chrome.tabs.create({ url: result.url, active: true });
 
   return {
@@ -16,23 +21,50 @@ async function openGenius(track) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (message?.type !== LOOKUP_MESSAGE) return false;
+async function openGenius(track) {
+  return openResolvedTab(await resolveGeniusUrl(track));
+}
 
-  const track = sanitizeTrack(message.track);
-  if (!track.title) {
-    sendResponse({ ok: false, error: "missing-track" });
-    return false;
+async function openGeniusArtist(artist) {
+  return openResolvedTab(await resolveGeniusArtistUrl(artist));
+}
+
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message?.type === LOOKUP_MESSAGE) {
+    const track = sanitizeTrack(message.track);
+    if (!track.title) {
+      sendResponse({ ok: false, error: "missing-track" });
+      return false;
+    }
+
+    openGenius(track)
+      .then((result) => sendResponse({ ok: true, ...result }))
+      .catch((error) => {
+        console.warn("[YMLyrics] Could not open Genius", error);
+        sendResponse({ ok: false, error: "open-failed" });
+      });
+
+    return true;
   }
 
-  openGenius(track)
-    .then((result) => sendResponse({ ok: true, ...result }))
-    .catch((error) => {
-      console.warn("[YMLyrics] Could not open Genius", error);
-      sendResponse({ ok: false, error: "open-failed" });
-    });
+  if (message?.type === ARTIST_LOOKUP_MESSAGE) {
+    const artist = sanitizeArtistName(message.artist);
+    if (!artist) {
+      sendResponse({ ok: false, error: "missing-artist" });
+      return false;
+    }
 
-  return true;
+    openGeniusArtist(artist)
+      .then((result) => sendResponse({ ok: true, ...result }))
+      .catch((error) => {
+        console.warn("[YMLyrics] Could not open Genius artist", error);
+        sendResponse({ ok: false, error: "open-failed" });
+      });
+
+    return true;
+  }
+
+  return false;
 });
 
 chrome.action.onClicked.addListener(async (tab) => {

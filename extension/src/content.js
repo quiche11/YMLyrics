@@ -1,13 +1,17 @@
 (() => {
   "use strict";
 
-  const BUTTON_ID = "ymlyrics-button";
+  const PLAYER_BUTTON_ID = "ymlyrics-button";
+  const ARTIST_BUTTON_ID = "ymlyrics-artist-button";
+  const TRACK_BUTTON_ID = "ymlyrics-track-button";
   const LOOKUP_MESSAGE = "ymlyrics:lookup";
+  const ARTIST_LOOKUP_MESSAGE = "ymlyrics:lookup-artist";
   const TRIGGER_MESSAGE = "ymlyrics:trigger";
   const MAX_FIELD_LENGTH = 180;
   const VIBE_MIN_WIDTH = 1000;
   const POLL_INTERVAL_MS = 900;
   const ERROR_VISIBLE_MS = 4000;
+  const ICON_HTML = '<span class="ymlyrics-g" aria-hidden="true">G</span>';
 
   function getMessage(key, fallback) {
     try {
@@ -17,20 +21,68 @@
     }
   }
 
-  const TEXT = Object.freeze({
-    tooltip: getMessage("buttonTooltip", "Find lyrics for this song on Genius"),
-    loading: getMessage("buttonTooltipLoading", "Searching Genius for lyrics…"),
-    unavailable: getMessage("buttonTooltipUnavailable", "Select a track to find its lyrics"),
-    error: getMessage("buttonTooltipError", "Couldn’t open Genius. Try again."),
+  const ERROR_LABEL = getMessage(
+    "buttonTooltipError",
+    "Couldn’t open Genius. Try again.",
+  );
+
+  const LABELS = Object.freeze({
+    player: {
+      ready: getMessage("buttonTooltip", "Find lyrics for this song on Genius"),
+      loading: getMessage("buttonTooltipLoading", "Searching Genius for lyrics…"),
+      unavailable: getMessage(
+        "buttonTooltipUnavailable",
+        "Select a track to find its lyrics",
+      ),
+      error: ERROR_LABEL,
+    },
+    artist: {
+      ready: getMessage("artistButtonTooltip", "Find this artist on Genius"),
+      loading: getMessage(
+        "artistButtonLoading",
+        "Searching Genius for the artist…",
+      ),
+      unavailable: getMessage(
+        "artistButtonUnavailable",
+        "Couldn’t determine the artist name",
+      ),
+      error: ERROR_LABEL,
+    },
+    trackCard: {
+      ready: getMessage("buttonTooltip", "Find lyrics for this song on Genius"),
+      loading: getMessage("buttonTooltipLoading", "Searching Genius for lyrics…"),
+      unavailable: getMessage(
+        "trackCardUnavailable",
+        "Couldn’t read the track details",
+      ),
+      error: ERROR_LABEL,
+    },
   });
 
-  let button = null;
-  let lookingUp = false;
-  let errorVisible = false;
-  let errorTimer = 0;
+  const controllers = [
+    createController(PLAYER_BUTTON_ID, "player", LOOKUP_MESSAGE),
+    createController(ARTIST_BUTTON_ID, "artist", ARTIST_LOOKUP_MESSAGE),
+    createController(TRACK_BUTTON_ID, "track-card", LOOKUP_MESSAGE),
+  ];
+
   let scheduled = false;
-  let track = { title: "", artist: "" };
-  let trackKey = "";
+
+  function createController(id, kind, messageType) {
+    return {
+      id,
+      kind,
+      messageType,
+      labels: kind === "artist" ? LABELS.artist : kind === "track-card" ? LABELS.trackCard : LABELS.player,
+      element: null,
+      container: null,
+      placement: null,
+      data: {},
+      dataKey: null,
+      lookingUp: false,
+      errorVisible: false,
+      errorTimer: 0,
+    };
+  }
 
   function cleanText(value) {
     return String(value ?? "")
@@ -58,7 +110,7 @@
     return rect.width > 0 && rect.height > 0;
   }
 
-  function findPlacement() {
+  function findPlayerPlacement(controller) {
     const volumes = [
       ...document.querySelectorAll('[class*="ChangeVolume_root"]'),
     ].filter(isVisible);
@@ -72,7 +124,7 @@
           vibeRoot !== volume &&
           isVisible(vibeRoot)
         ) {
-          return { kind: "vibe", container: vibeRoot, anchor: null };
+          return { layout: "vibe", container: vibeRoot, anchor: null };
         }
         continue;
       }
@@ -82,83 +134,112 @@
       if (!getComputedStyle(container).display.includes("flex")) continue;
 
       const hasSiblingButton = [...container.children].some(
-        (child) => child.tagName === "BUTTON" && child !== button,
+        (child) => child.tagName === "BUTTON" && child !== controller.element,
       );
       if (!hasSiblingButton) continue;
 
-      return { kind: "classic", container, anchor: volume };
+      return { layout: "classic", container, anchor: volume };
     }
 
     return null;
   }
 
-  function stopPageEvent(event) {
-    event.stopPropagation();
-  }
+  function findArtistPlacement(controller) {
+    const rows = [
+      ...document.querySelectorAll('[class*="PageHeaderArtist_controls"]'),
+    ].filter(isVisible);
 
-  function createButton() {
-    const element = document.createElement("button");
-    element.id = BUTTON_ID;
-    element.type = "button";
-    element.className = "ymlyrics-button";
-    element.dataset.ymlyrics = "true";
-    element.dataset.state = "unavailable";
-    element.disabled = true;
-    element.innerHTML =
-      typeof globalThis.__YMLYRICS_LOGO__ === "string"
-        ? globalThis.__YMLYRICS_LOGO__
-        : "";
+    for (const row of rows) {
+      const hasExistingButton = [...row.querySelectorAll("button")].some(
+        (button) => button !== controller.element && isVisible(button),
+      );
+      if (!hasExistingButton) continue;
 
-    element.addEventListener("pointerdown", stopPageEvent);
-    element.addEventListener("mousedown", stopPageEvent);
-    element.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      void lookupLyrics();
-    });
+      const scope =
+        row.closest('[class*="PageHeaderArtist_root"]') ??
+        row.closest("main") ??
+        document;
+      const heading = [...scope.querySelectorAll("h1")].find(isVisible);
+      const name = clip(cleanText(heading?.innerText || heading?.textContent));
 
-    return element;
-  }
-
-  function ensureButton(placement) {
-    if (!button) button = createButton();
-
-    if (button.dataset.layout !== placement.kind) {
-      button.dataset.layout = placement.kind;
+      return {
+        layout: "artist",
+        container: row,
+        anchor: null,
+        data: { name },
+      };
     }
 
-    if (placement.kind === "classic") {
-      if (
-        button.parentElement !== placement.container ||
-        button.previousElementSibling !== placement.anchor
-      ) {
-        placement.anchor.insertAdjacentElement("afterend", button);
+    return null;
+  }
+
+  function findTrackCardPlacement(controller) {
+    const containers = [
+      ...document.querySelectorAll('[class*="TrackModalControls_controlsContainer"]'),
+    ].filter(isVisible);
+
+    for (const container of containers) {
+      const root =
+        container.closest('[class*="TrackModal_root"]') ??
+        container.closest('[role="dialog"]');
+      if (!root || !isVisible(root)) continue;
+
+      const titleElement = root.querySelector('[class*="TrackModalTitle_title"]');
+      const metaElement = root.querySelector('[class*="TrackModalTitle_meta"]');
+      const title = clip(
+        cleanText(titleElement?.innerText || titleElement?.textContent),
+      );
+
+      let artist = "";
+      if (metaElement) {
+        const artistLinks = [...metaElement.querySelectorAll("a")]
+          .map((link) => cleanText(link.innerText || link.textContent))
+          .filter(Boolean);
+        artist = clip(
+          artistLinks.length
+            ? artistLinks.join(", ")
+            : cleanText(metaElement.innerText || metaElement.textContent),
+        );
       }
-      return;
+
+      const referenceButton = [...container.querySelectorAll("button")]
+        .filter((button) => button !== controller.element && isVisible(button))
+        .at(-1);
+      const referenceWidth = referenceButton?.getBoundingClientRect().width || 40;
+      const size = Math.round(Math.min(64, Math.max(32, referenceWidth)));
+
+      return {
+        layout: "track-card",
+        container,
+        anchor: null,
+        data: { title, artist },
+        size,
+      };
     }
 
-    if (
-      button.parentElement !== placement.container ||
-      placement.container.lastElementChild !== button
-    ) {
-      placement.container.append(button);
-    }
+    return null;
   }
 
-  function getPlayerScope() {
-    if (!button?.isConnected) return null;
+  function findPlacement(controller) {
+    if (controller.kind === "artist") return findArtistPlacement(controller);
+    if (controller.kind === "track-card") return findTrackCardPlacement(controller);
+    return findPlayerPlacement(controller);
+  }
+
+  function getPlayerScope(controller) {
+    if (!controller.element?.isConnected) return null;
 
     return (
-      button.closest("section") ||
-      button.closest(
+      controller.element.closest("section") ||
+      controller.element.closest(
         '[class*="PlayerBar_root"], [class*="PlayerBarDesktop"], [class*="VibePlayerBar_root"]',
       ) ||
-      button.parentElement
+      controller.element.parentElement
     );
   }
 
-  function readDomTrack() {
-    const scope = getPlayerScope();
+  function readDomTrack(controller) {
+    const scope = getPlayerScope(controller);
     if (!scope) return { title: "", artist: "" };
 
     let title = "";
@@ -193,11 +274,11 @@
     return clean(left) === clean(right);
   }
 
-  function readTrack() {
+  function readPlayerTrack(controller) {
     const metadata = navigator.mediaSession?.metadata;
     let title = cleanText(metadata?.title);
     let artist = cleanText(metadata?.artist);
-    const domTrack = readDomTrack();
+    const domTrack = readDomTrack(controller);
 
     if (!title) title = domTrack.title;
     if (!artist && domTrack.artist && similarTitle(title, domTrack.title)) {
@@ -207,24 +288,119 @@
     return { title: clip(title), artist: clip(artist) };
   }
 
-  function clearError() {
-    if (errorTimer) {
-      clearTimeout(errorTimer);
-      errorTimer = 0;
-    }
-    errorVisible = false;
+  function hasLookupData(controller) {
+    if (controller.kind === "artist") return Boolean(controller.data.name);
+    return Boolean(controller.data.title);
   }
 
-  function syncTrack() {
-    if (!button?.isConnected) return;
+  function dataKeyFor(controller, data) {
+    if (controller.kind === "artist") return data.name || "";
+    return `${data.title || ""}\u0000${data.artist || ""}`;
+  }
 
-    const next = readTrack();
-    const nextKey = `${next.title}\u0000${next.artist}`;
-    if (nextKey === trackKey) return;
+  function clearError(controller) {
+    if (controller.errorTimer) {
+      clearTimeout(controller.errorTimer);
+      controller.errorTimer = 0;
+    }
+    controller.errorVisible = false;
+  }
 
-    track = next;
-    trackKey = nextKey;
-    clearError();
+  function showError(controller) {
+    controller.errorVisible = true;
+    if (controller.errorTimer) clearTimeout(controller.errorTimer);
+    controller.errorTimer = window.setTimeout(() => {
+      controller.errorTimer = 0;
+      controller.errorVisible = false;
+      applyButtonState(controller);
+    }, ERROR_VISIBLE_MS);
+    applyButtonState(controller);
+  }
+
+  function stopPageEvent(event) {
+    event.stopPropagation();
+  }
+
+  function createElement(controller) {
+    const element = document.createElement("button");
+    element.id = controller.id;
+    element.type = "button";
+    element.className = "ymlyrics-button";
+    element.dataset.ymlyrics = "true";
+    element.dataset.state = "unavailable";
+    element.disabled = true;
+    element.innerHTML = ICON_HTML;
+
+    element.addEventListener("pointerdown", stopPageEvent);
+    element.addEventListener("mousedown", stopPageEvent);
+    element.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      void requestLookup(controller);
+    });
+
+    return element;
+  }
+
+  function ensureElement(controller, placement) {
+    if (!controller.element) controller.element = createElement(controller);
+    const element = controller.element;
+
+    if (controller.container && controller.container !== placement.container) {
+      if (controller.kind === "artist") {
+        controller.container.removeAttribute("data-ymlyrics-artist-row");
+      }
+    }
+
+    if (element.dataset.layout !== placement.layout) {
+      element.dataset.layout = placement.layout;
+    }
+
+    if (controller.kind === "artist") {
+      placement.container.setAttribute("data-ymlyrics-artist-row", "true");
+      if (
+        element.parentElement !== placement.container ||
+        placement.container.lastElementChild !== element
+      ) {
+        placement.container.append(element);
+      }
+      return;
+    }
+
+    if (controller.kind === "player") {
+      if (placement.layout === "classic") {
+        if (
+          element.parentElement !== placement.container ||
+          element.previousElementSibling !== placement.anchor
+        ) {
+          placement.anchor.insertAdjacentElement("afterend", element);
+        }
+      } else if (
+        element.parentElement !== placement.container ||
+        placement.container.lastElementChild !== element
+      ) {
+        placement.container.append(element);
+      }
+      return;
+    }
+
+    if (
+      element.parentElement !== placement.container ||
+      placement.container.lastElementChild !== element
+    ) {
+      placement.container.append(element);
+    }
+
+    const size = `${placement.size}px`;
+    if (element.style.getPropertyValue("--ymlyrics-size") !== size) {
+      element.style.setProperty("--ymlyrics-size", size);
+    }
+  }
+
+  function cleanupArtistRows(activeRow) {
+    for (const row of document.querySelectorAll("[data-ymlyrics-artist-row]")) {
+      if (row !== activeRow) row.removeAttribute("data-ymlyrics-artist-row");
+    }
   }
 
   function setAttributeIfChanged(element, name, value) {
@@ -233,99 +409,139 @@
     }
   }
 
-  function applyButtonState() {
-    if (!button) return;
+  function applyButtonState(controller) {
+    const element = controller.element;
+    if (!element) return;
 
     let state = "ready";
-    let label = TEXT.tooltip;
+    let label = controller.labels.ready;
 
-    if (lookingUp) {
+    if (controller.lookingUp) {
       state = "loading";
-      label = TEXT.loading;
-    } else if (!track.title) {
+      label = controller.labels.loading;
+    } else if (!hasLookupData(controller)) {
       state = "unavailable";
-      label = TEXT.unavailable;
-    } else if (errorVisible) {
+      label = controller.labels.unavailable;
+    } else if (controller.errorVisible) {
       state = "error";
-      label = TEXT.error;
+      label = controller.labels.error;
     }
 
     const disabled = state === "unavailable" || state === "loading";
-    if (button.disabled !== disabled) button.disabled = disabled;
-    if (button.dataset.state !== state) button.dataset.state = state;
+    if (element.disabled !== disabled) element.disabled = disabled;
+    if (element.dataset.state !== state) element.dataset.state = state;
 
-    setAttributeIfChanged(button, "title", label);
-    setAttributeIfChanged(button, "aria-label", label);
-    setAttributeIfChanged(button, "aria-busy", state === "loading" ? "true" : "false");
+    setAttributeIfChanged(element, "title", label);
+    setAttributeIfChanged(element, "aria-label", label);
+    setAttributeIfChanged(
+      element,
+      "aria-busy",
+      state === "loading" ? "true" : "false",
+    );
   }
 
-  function showError() {
-    errorVisible = true;
-    if (errorTimer) clearTimeout(errorTimer);
-    errorTimer = window.setTimeout(() => {
-      errorTimer = 0;
-      errorVisible = false;
-      applyButtonState();
-    }, ERROR_VISIBLE_MS);
-    applyButtonState();
-  }
+  function applyPlacement(controller, placement) {
+    if (!placement) {
+      if (controller.kind === "artist" && controller.container) {
+        controller.container.removeAttribute("data-ymlyrics-artist-row");
+      }
+      if (controller.element?.isConnected) controller.element.remove();
 
-  function lookupLyrics() {
-    if (lookingUp) return;
-
-    syncTrack();
-    if (!track.title) {
-      applyButtonState();
+      controller.container = null;
+      controller.placement = null;
+      controller.data = {};
+      controller.dataKey = null;
+      clearError(controller);
+      applyButtonState(controller);
       return;
     }
 
-    clearError();
-    lookingUp = true;
-    applyButtonState();
+    ensureElement(controller, placement);
+    controller.container = placement.container;
+    controller.placement = placement;
 
-    const requestedTrack = { title: track.title, artist: track.artist };
-    let request;
+    const data =
+      controller.kind === "player"
+        ? readPlayerTrack(controller)
+        : placement.data;
+    const key = dataKeyFor(controller, data);
 
-    try {
-      request = chrome.runtime.sendMessage({
-        type: LOOKUP_MESSAGE,
-        track: requestedTrack,
+    if (key !== controller.dataKey) {
+      controller.data = data;
+      controller.dataKey = key;
+      clearError(controller);
+    }
+
+    applyButtonState(controller);
+  }
+
+  function sendLookup(controller) {
+    if (controller.kind === "artist") {
+      return chrome.runtime.sendMessage({
+        type: controller.messageType,
+        artist: controller.data.name,
       });
+    }
+
+    return chrome.runtime.sendMessage({
+      type: controller.messageType,
+      track: {
+        title: controller.data.title,
+        artist: controller.data.artist,
+      },
+    });
+  }
+
+  async function requestLookup(controller) {
+    if (controller.lookingUp) return;
+
+    reconcile();
+    if (!hasLookupData(controller)) {
+      applyButtonState(controller);
+      return;
+    }
+
+    clearError(controller);
+    controller.lookingUp = true;
+    applyButtonState(controller);
+
+    let request;
+    try {
+      request = sendLookup(controller);
     } catch {
       request = Promise.reject(new Error("Extension context unavailable"));
     }
 
     Promise.resolve(request)
       .then((response) => {
-        lookingUp = false;
-        syncTrack();
+        controller.lookingUp = false;
+        reconcile();
         if (!response?.ok) {
-          showError();
+          showError(controller);
           return;
         }
-        applyButtonState();
+        applyButtonState(controller);
       })
       .catch(() => {
-        lookingUp = false;
-        syncTrack();
-        showError();
+        controller.lookingUp = false;
+        reconcile();
+        showError(controller);
       });
   }
 
   function reconcile() {
     scheduled = false;
+    let activeArtistRow = null;
 
-    const placement = findPlacement();
-    if (!placement) {
-      if (button?.isConnected) button.remove();
-      syncTrack();
-      applyButtonState();
-      return;
+    for (const controller of controllers) {
+      const placement = findPlacement(controller);
+      applyPlacement(controller, placement);
+      if (controller.kind === "artist" && placement) {
+        activeArtistRow = placement.container;
+      }
     }
 
-    ensureButton(placement);
-    syncTrack();
-    applyButtonState();
+    cleanupArtistRows(activeArtistRow);
   }
 
   function scheduleReconcile() {
@@ -345,7 +561,7 @@
 
     chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       if (message?.type !== TRIGGER_MESSAGE) return false;
-      void lookupLyrics();
+      void requestLookup(controllers[0]);
       sendResponse({ handled: true });
       return false;
     });

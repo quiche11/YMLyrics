@@ -19,5 +19,17 @@
   },
   "buttonTooltipError": {
     "message": "Couldn’t open Genius. Try again."
+  },
+  "artistButtonTooltip": {
+    "message": "Find this artist on Genius"
+  },
+  "artistButtonLoading": {
+    "message": "Searching Genius for the artist…"
+  },
+  "artistButtonUnavailable": {
+    "message": "Couldn’t determine the artist name"
+  },
+  "trackCardUnavailable": {
+    "message": "Couldn’t read the track details"
   }
 }
