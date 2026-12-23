@@ -537,8 +537,8 @@ try {
   apiMode = "empty";
   await page.evaluate(`(() => {
     navigator.mediaSession.metadata = null;
-    document.getElementById("track-title").textContent = "Группа крови";
-    document.getElementById("track-artist").textContent = "Кино";
+    document.getElementById("track-title").textContent = "Рома, извини";
+    document.getElementById("track-artist").textContent = "Земфира";
     return true;
   })()`);
   await sleep(1200);
@@ -550,8 +550,8 @@ try {
   const domTab = await expectNewGeniusTab(serviceWorker, beforeDom);
   const domUrl = new URL(domTab.url);
   checkEqual(domUrl.origin + domUrl.pathname, "https://genius.com/search", "DOM fallback opens Genius search");
-  checkEqual(domUrl.searchParams.get("q"), "Кино Группа крови", "Cyrillic artist + title survive URL encoding");
-  checkEqual(apiRequests.at(-1).q, "Кино Группа крови", "Cyrillic query is sent to Genius correctly");
+  checkEqual(domUrl.searchParams.get("q"), "Земфира Рома, извини", "Cyrillic artist + title survive URL encoding");
+  checkEqual(apiRequests.at(-1).q, "Земфира Рома, извини", "Cyrillic query is sent to Genius correctly");
   await closeTab(serviceWorker, domTab.id);
 
   await page.evaluate(`(() => {

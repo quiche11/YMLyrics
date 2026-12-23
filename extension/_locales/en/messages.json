@@ -3,10 +3,10 @@
     "message": "YMLyrics"
   },
   "extensionDescription": {
-    "message": "Adds a Genius button to the Yandex Music player and finds lyrics for the current track."
+    "message": "Adds G buttons for Yandex Music tracks and artists, plus a personal Yandex Music ↔ Genius mapping database."
   },
   "actionTitle": {
-    "message": "YMLyrics — find lyrics on Genius"
+    "message": "YMLyrics — mapping database"
   },
   "buttonTooltip": {
     "message": "Find lyrics for this song on Genius"
@@ -31,5 +31,224 @@
   },
   "trackCardUnavailable": {
     "message": "Couldn’t read the track details"
+  },
+  "popupTitle": {
+    "message": "YMLyrics — mapping database"
+  },
+  "popupSubtitle": {
+    "message": "Yandex Music ↔ Genius mappings"
+  },
+  "tabsAria": {
+    "message": "Mapping sections"
+  },
+  "tabArtists": {
+    "message": "Artists"
+  },
+  "tabSongs": {
+    "message": "Songs"
+  },
+  "searchAria": {
+    "message": "Search saved mappings"
+  },
+  "searchPlaceholder": {
+    "message": "Search saved mappings…"
+  },
+  "clearSearch": {
+    "message": "Clear search"
+  },
+  "addArtist": {
+    "message": "Add artist"
+  },
+  "addSong": {
+    "message": "Add song"
+  },
+  "newArtistTitle": {
+    "message": "New artist"
+  },
+  "editArtistTitle": {
+    "message": "Edit artist"
+  },
+  "newSongTitle": {
+    "message": "New song"
+  },
+  "editSongTitle": {
+    "message": "Edit song"
+  },
+  "saveChanges": {
+    "message": "Save changes"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "view": {
+    "message": "View details"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "overrideRecord": {
+    "message": "Override with my mapping"
+  },
+  "openGenius": {
+    "message": "Open on Genius"
+  },
+  "labelYandexArtist": {
+    "message": "Artist name in Yandex Music"
+  },
+  "labelGeniusArtist": {
+    "message": "Artist name on Genius"
+  },
+  "labelArtistUrl": {
+    "message": "Genius artist page URL"
+  },
+  "labelYandexTitle": {
+    "message": "Song title in Yandex Music"
+  },
+  "labelYandexSongArtist": {
+    "message": "Artist in Yandex Music"
+  },
+  "labelGeniusUrl": {
+    "message": "Direct link to the song on Genius"
+  },
+  "labelGeniusTitle": {
+    "message": "Song title on Genius"
+  },
+  "labelGeniusSongArtist": {
+    "message": "Artist on Genius"
+  },
+  "phYandexArtist": {
+    "message": "e.g. рёбра.mp3"
+  },
+  "phGeniusArtist": {
+    "message": "e.g. Mp3-rebramp3"
+  },
+  "phArtistUrl": {
+    "message": "https://genius.com/artists/…"
+  },
+  "phYandexTitle": {
+    "message": "e.g. Группа крови"
+  },
+  "phYandexSongArtist": {
+    "message": "e.g. Кино"
+  },
+  "phGeniusUrl": {
+    "message": "https://genius.com/…-lyrics"
+  },
+  "phGeniusTitle": {
+    "message": "Detected from the link or entered manually"
+  },
+  "phGeniusSongArtist": {
+    "message": "Detected from the link or entered manually"
+  },
+  "artistUrlHint": {
+    "message": "HTTPS only: genius.com or any of its subdomains."
+  },
+  "overrideHint": {
+    "message": "Built-in mappings ship with the extension and cannot be changed directly. Saving will create your own copy, which takes priority."
+  },
+  "autoFillIdle": {
+    "message": "Paste a Genius link — we’ll try to detect the title and artist."
+  },
+  "autoFillLoading": {
+    "message": "Checking the Genius page…"
+  },
+  "autoFillSuccess": {
+    "message": "Title and artist were read from the Genius page. You can edit them."
+  },
+  "autoFillFailed": {
+    "message": "Couldn’t fetch the details automatically. Fill in the fields manually."
+  },
+  "autoFillInvalid": {
+    "message": "Use an HTTPS link on genius.com or one of its subdomains."
+  },
+  "badgeUser": {
+    "message": "yours"
+  },
+  "badgeBuiltin": {
+    "message": "built-in"
+  },
+  "loading": {
+    "message": "Loading mappings…"
+  },
+  "emptyArtistsTitle": {
+    "message": "No artist mappings yet"
+  },
+  "emptyArtistsText": {
+    "message": "Add a mapping and song lookups for this artist will use the Genius name."
+  },
+  "emptySongsTitle": {
+    "message": "No song mappings yet"
+  },
+  "emptySongsText": {
+    "message": "Add a mapping manually or simply paste a Genius link."
+  },
+  "noSearchTitle": {
+    "message": "Nothing found"
+  },
+  "noSearchText": {
+    "message": "Try a different search query."
+  },
+  "detailsArtistTitle": {
+    "message": "Artist mapping"
+  },
+  "detailsSongTitle": {
+    "message": "Song mapping"
+  },
+  "detailsSource": {
+    "message": "Source"
+  },
+  "sourceUser": {
+    "message": "Your mapping"
+  },
+  "sourceBuiltin": {
+    "message": "Built-in database"
+  },
+  "confirmDeleteTitle": {
+    "message": "Delete this mapping?"
+  },
+  "confirmDeleteText": {
+    "message": "The mapping will be removed from your database. You can’t undo this."
+  },
+  "toastArtistAdded": {
+    "message": "Artist saved"
+  },
+  "toastArtistUpdated": {
+    "message": "Changes saved"
+  },
+  "toastSongAdded": {
+    "message": "Song saved"
+  },
+  "toastSongUpdated": {
+    "message": "Changes saved"
+  },
+  "toastDeleted": {
+    "message": "Mapping deleted"
+  },
+  "errorRequired": {
+    "message": "This field is required."
+  },
+  "errorInvalidUrl": {
+    "message": "Use an HTTPS link on genius.com or its subdomains."
+  },
+  "errorTooLong": {
+    "message": "The value is too long."
+  },
+  "errorDuplicate": {
+    "message": "This mapping already exists in your database. Edit the existing record instead."
+  },
+  "errorNotFound": {
+    "message": "The record wasn’t found. It may have been deleted already."
+  },
+  "errorSaveFailed": {
+    "message": "Couldn’t save the changes. Please try again."
+  },
+  "errorGeneric": {
+    "message": "Something went wrong. Please try again."
   }
 }

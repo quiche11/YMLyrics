@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="popupTitle">YMLyrics</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <img class="brand-icon" src="../icons/icon32.png" width="32" height="32" alt="">
+          <div class="brand-text">
+            <div class="brand-name">YMLyrics</div>
+            <div class="brand-subtitle" data-i18n="popupSubtitle"></div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" data-i18n-aria-label="tabsAria">
+        <button class="tab is-active" id="tab-artists" type="button" role="tab" aria-selected="true" aria-controls="panel-artists" data-tab="artists">
+          <span data-i18n="tabArtists"></span>
+          <span class="tab-count" id="artists-count">0</span>
+        </button>
+        <button class="tab" id="tab-songs" type="button" role="tab" aria-selected="false" aria-controls="panel-songs" data-tab="songs" tabindex="-1">
+          <span data-i18n="tabSongs"></span>
+          <span class="tab-count" id="songs-count">0</span>
+        </button>
+      </nav>
+
+      <main class="workspace" id="workspace">
+        <section class="panel" id="panel-artists" role="tabpanel" aria-labelledby="tab-artists">
+          <div class="toolbar">
+            <label class="search">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input id="search-artists" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchAria">
+              <button class="search-clear" id="clear-artists" type="button" hidden data-i18n-aria-label="clearSearch" data-i18n-title="clearSearch">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </label>
+            <button class="btn btn-primary add-button" id="open-artist-form" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              <span data-i18n="addArtist"></span>
+            </button>
+          </div>
+
+          <form class="mapping-form" id="artist-form" novalidate hidden>
+            <div class="form-heading">
+              <h2 id="artist-form-title"></h2>
+              <button class="icon-button" id="artist-form-close" type="button" data-i18n-aria-label="close" data-i18n-title="close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </div>
+
+            <p class="form-notice" id="artist-form-notice" data-i18n="overrideHint" hidden></p>
+            <p class="form-error" id="artist-form-error" role="alert" hidden></p>
+
+            <div class="field">
+              <label for="artist-yandex"><span data-i18n="labelYandexArtist"></span></label>
+              <input id="artist-yandex" name="yandexName" type="text" maxlength="300" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phYandexArtist">
+              <p class="field-error" id="artist-yandex-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="artist-genius"><span data-i18n="labelGeniusArtist"></span></label>
+              <input id="artist-genius" name="geniusName" type="text" maxlength="300" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phGeniusArtist">
+              <p class="field-error" id="artist-genius-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="artist-url"><span data-i18n="labelArtistUrl"></span></label>
+              <input id="artist-url" name="geniusUrl" type="url" inputmode="url" maxlength="2048" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phArtistUrl">
+              <p class="field-hint" data-i18n="artistUrlHint"></p>
+              <p class="field-error" id="artist-url-error" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-ghost" id="artist-cancel" type="button" data-i18n="cancel"></button>
+              <button class="btn btn-primary" id="artist-submit" type="submit"><span data-i18n="addArtist"></span></button>
+            </div>
+          </form>
+
+          <div class="mapping-list" id="artists-list" role="list"></div>
+          <div class="empty-state" id="artists-empty" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"></path></svg>
+            </div>
+            <h3 id="artists-empty-title"></h3>
+            <p id="artists-empty-text"></p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-songs" role="tabpanel" aria-labelledby="tab-songs" hidden>
+          <div class="toolbar">
+            <label class="search">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input id="search-songs" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchAria">
+              <button class="search-clear" id="clear-songs" type="button" hidden data-i18n-aria-label="clearSearch" data-i18n-title="clearSearch">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </label>
+            <button class="btn btn-primary add-button" id="open-song-form" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              <span data-i18n="addSong"></span>
+            </button>
+          </div>
+
+          <form class="mapping-form" id="song-form" novalidate hidden>
+            <div class="form-heading">
+              <h2 id="song-form-title"></h2>
+              <button class="icon-button" id="song-form-close" type="button" data-i18n-aria-label="close" data-i18n-title="close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </div>
+
+            <p class="form-notice" id="song-form-notice" data-i18n="overrideHint" hidden></p>
+            <p class="form-error" id="song-form-error" role="alert" hidden></p>
+
+            <div class="field">
+              <label for="song-url"><span data-i18n="labelGeniusUrl"></span></label>
+              <input id="song-url" name="geniusUrl" type="url" inputmode="url" maxlength="2048" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phGeniusUrl">
+              <p class="autofill-status" id="song-autofill-status" data-state="idle" aria-live="polite">
+                <span class="autofill-dot" aria-hidden="true"></span>
+                <span id="song-autofill-text" data-i18n="autoFillIdle"></span>
+              </p>
+              <p class="field-error" id="song-url-error" hidden></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="song-genius-title"><span data-i18n="labelGeniusTitle"></span></label>
+                <input id="song-genius-title" name="geniusTitle" type="text" maxlength="300" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phGeniusTitle">
+                <p class="field-error" id="song-genius-title-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="song-genius-artist"><span data-i18n="labelGeniusSongArtist"></span></label>
+                <input id="song-genius-artist" name="geniusArtist" type="text" maxlength="300" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phGeniusSongArtist">
+                <p class="field-error" id="song-genius-artist-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="song-yandex-title"><span data-i18n="labelYandexTitle"></span></label>
+              <input id="song-yandex-title" name="yandexTitle" type="text" maxlength="300" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phYandexTitle">
+              <p class="field-error" id="song-yandex-title-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="song-yandex-artist"><span data-i18n="labelYandexSongArtist"></span></label>
+              <input id="song-yandex-artist" name="yandexArtist" type="text" maxlength="300" autocomplete="off" spellcheck="false" required data-i18n-placeholder="phYandexSongArtist">
+              <p class="field-error" id="song-yandex-artist-error" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-ghost" id="song-cancel" type="button" data-i18n="cancel"></button>
+              <button class="btn btn-primary" id="song-submit" type="submit"><span data-i18n="addSong"></span></button>
+            </div>
+          </form>
+
+          <div class="mapping-list" id="songs-list" role="list"></div>
+          <div class="empty-state" id="songs-empty" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+            </div>
+            <h3 id="songs-empty-title"></h3>
+            <p id="songs-empty-text"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="dialog" id="details-dialog">
+      <div class="dialog-card">
+        <div class="dialog-header">
+          <h2 id="details-title"></h2>
+          <button class="icon-button" id="details-close" type="button" data-i18n-aria-label="close" data-i18n-title="close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <dl class="details-list" id="details-list"></dl>
+        <div class="dialog-actions">
+          <a class="btn btn-ghost" id="details-open" href="https://genius.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h6"></path></svg>
+            <span data-i18n="openGenius"></span>
+          </a>
+          <button class="btn btn-primary" id="details-ok" type="button" data-i18n="close"></button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="dialog dialog-small" id="confirm-dialog">
+      <div class="dialog-card">
+        <h2 data-i18n="confirmDeleteTitle"></h2>
+        <p class="dialog-text" data-i18n="confirmDeleteText"></p>
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" id="confirm-cancel" type="button" data-i18n="cancel"></button>
+          <button class="btn btn-danger" id="confirm-delete" type="button" data-i18n="delete"></button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

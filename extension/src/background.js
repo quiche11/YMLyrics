@@ -4,11 +4,32 @@ import {
   sanitizeArtistName,
   sanitizeTrack,
 } from "./genius.js";
+import { fetchGeniusSongMetadata } from "./genius-page.js";
+import {
+  buildArtistIndex,
+  buildSongIndex,
+  initializeUserStorage,
+  loadBuiltinMappings,
+  readUserData,
+  resolveArtistWithMappings,
+  resolveTrackWithMappings,
+} from "./mapping.js";
 
 const LOOKUP_MESSAGE = "ymlyrics:lookup";
 const ARTIST_LOOKUP_MESSAGE = "ymlyrics:lookup-artist";
-const TRIGGER_MESSAGE = "ymlyrics:trigger";
-const YANDEX_MUSIC_HOME = "https://music.yandex.ru/";
+const METADATA_MESSAGE = "ymlyrics:genius-metadata";
+
+async function getMappingIndexes() {
+  const [builtin, stored] = await Promise.all([
+    loadBuiltinMappings(),
+    readUserData(),
+  ]);
+
+  return {
+    artistIndex: buildArtistIndex(stored.artists, builtin.artists),
+    songIndex: buildSongIndex(stored.songs, builtin.songs),
+  };
+}
 
 async function openResolvedTab(result) {
   const tab = await chrome.tabs.create({ url: result.url, active: true });
@@ -17,16 +38,41 @@ async function openResolvedTab(result) {
     url: result.url,
     exact: result.exact,
     reason: result.reason,
+    source: result.source,
     tabId: tab.id,
   };
 }
 
 async function openGenius(track) {
-  return openResolvedTab(await resolveGeniusUrl(track));
+  let indexes;
+  try {
+    indexes = await getMappingIndexes();
+  } catch (error) {
+    console.warn("[YMLyrics] Could not read mapping database; using search", error);
+    indexes = { artistIndex: new Map(), songIndex: new Map() };
+  }
+
+  const result = await resolveTrackWithMappings(track, {
+    artistIndex: indexes.artistIndex,
+    songIndex: indexes.songIndex,
+    resolveTrack: resolveGeniusUrl,
+  });
+  return openResolvedTab(result);
 }
 
 async function openGeniusArtist(artist) {
-  return openResolvedTab(await resolveGeniusArtistUrl(artist));
+  let artistIndex = new Map();
+  try {
+    artistIndex = (await getMappingIndexes()).artistIndex;
+  } catch (error) {
+    console.warn("[YMLyrics] Could not read artist mappings; using Genius search", error);
+  }
+
+  const result = await resolveArtistWithMappings(artist, {
+    artistIndex,
+    resolveArtist: resolveGeniusArtistUrl,
+  });
+  return openResolvedTab(result);
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -64,22 +110,28 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
 
+  if (message?.type === METADATA_MESSAGE) {
+    const url = typeof message.url === "string" ? message.url.trim() : "";
+    if (!url || url.length > 2048) {
+      sendResponse({ ok: false, error: "invalid-url" });
+      return false;
+    }
+
+    fetchGeniusSongMetadata(url)
+      .then((result) => sendResponse(result))
+      .catch((error) => {
+        console.warn("[YMLyrics] Could not read Genius page metadata", error);
+        sendResponse({ ok: false, error: "network-error" });
+      });
+
+    return true;
+  }
+
   return false;
 });
 
-chrome.action.onClicked.addListener(async (tab) => {
-  if (tab?.id) {
-    try {
-      const response = await chrome.tabs.sendMessage(tab.id, { type: TRIGGER_MESSAGE });
-      if (response?.handled) return;
-    } catch {
-      // The active tab is not a Yandex Music page with our content script.
-    }
-  }
-
-  try {
-    await chrome.tabs.create({ url: YANDEX_MUSIC_HOME, active: true });
-  } catch (error) {
-    console.warn("[YMLyrics] Could not open Yandex Music", error);
-  }
+chrome.runtime.onInstalled.addListener(() => {
+  initializeUserStorage().catch((error) => {
+    console.warn("[YMLyrics] Could not initialize user storage", error);
+  });
 });

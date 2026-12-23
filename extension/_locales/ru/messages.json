@@ -3,10 +3,10 @@
     "message": "YMLyrics"
   },
   "extensionDescription": {
-    "message": "Добавляет кнопку Genius в плеер Яндекс Музыки и ищет текст текущего трека."
+    "message": "Добавляет G-кнопки для треков и артистов Яндекс Музыки и личную базу соответствий с Genius."
   },
   "actionTitle": {
-    "message": "YMLyrics — найти текст на Genius"
+    "message": "YMLyrics — база соответствий"
   },
   "buttonTooltip": {
     "message": "Найти текст этой песни на Genius"
@@ -31,5 +31,224 @@
   },
   "trackCardUnavailable": {
     "message": "Не удалось прочитать данные трека"
+  },
+  "popupTitle": {
+    "message": "YMLyrics — база соответствий"
+  },
+  "popupSubtitle": {
+    "message": "Соответствия Яндекс Музыка ↔ Genius"
+  },
+  "tabsAria": {
+    "message": "Разделы базы соответствий"
+  },
+  "tabArtists": {
+    "message": "Артисты"
+  },
+  "tabSongs": {
+    "message": "Песни"
+  },
+  "searchAria": {
+    "message": "Поиск по сохранённым соответствиям"
+  },
+  "searchPlaceholder": {
+    "message": "Поиск по сохранённым…"
+  },
+  "clearSearch": {
+    "message": "Очистить поиск"
+  },
+  "addArtist": {
+    "message": "Добавить артиста"
+  },
+  "addSong": {
+    "message": "Добавить песню"
+  },
+  "newArtistTitle": {
+    "message": "Новый артист"
+  },
+  "editArtistTitle": {
+    "message": "Редактирование артиста"
+  },
+  "newSongTitle": {
+    "message": "Новая песня"
+  },
+  "editSongTitle": {
+    "message": "Редактирование песни"
+  },
+  "saveChanges": {
+    "message": "Сохранить изменения"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "view": {
+    "message": "Подробнее"
+  },
+  "edit": {
+    "message": "Редактировать"
+  },
+  "overrideRecord": {
+    "message": "Переопределить своей записью"
+  },
+  "openGenius": {
+    "message": "Открыть на Genius"
+  },
+  "labelYandexArtist": {
+    "message": "Имя артиста в Яндекс Музыке"
+  },
+  "labelGeniusArtist": {
+    "message": "Имя артиста на Genius"
+  },
+  "labelArtistUrl": {
+    "message": "URL страницы артиста на Genius"
+  },
+  "labelYandexTitle": {
+    "message": "Название песни в Яндекс Музыке"
+  },
+  "labelYandexSongArtist": {
+    "message": "Исполнитель в Яндекс Музыке"
+  },
+  "labelGeniusUrl": {
+    "message": "Прямая ссылка на песню на Genius"
+  },
+  "labelGeniusTitle": {
+    "message": "Название песни на Genius"
+  },
+  "labelGeniusSongArtist": {
+    "message": "Исполнитель на Genius"
+  },
+  "phYandexArtist": {
+    "message": "Например, рёбра.mp3"
+  },
+  "phGeniusArtist": {
+    "message": "Например, Mp3-rebramp3"
+  },
+  "phArtistUrl": {
+    "message": "https://genius.com/artists/…"
+  },
+  "phYandexTitle": {
+    "message": "Например, Группа крови"
+  },
+  "phYandexSongArtist": {
+    "message": "Например, Кино"
+  },
+  "phGeniusUrl": {
+    "message": "https://genius.com/…-lyrics"
+  },
+  "phGeniusTitle": {
+    "message": "Определяется по ссылке или вручную"
+  },
+  "phGeniusSongArtist": {
+    "message": "Определяется по ссылке или вручную"
+  },
+  "artistUrlHint": {
+    "message": "Только HTTPS: genius.com или любой его поддомен."
+  },
+  "overrideHint": {
+    "message": "Встроенные соответствия поставляются с расширением и не изменяются напрямую. При сохранении будет создана ваша копия, которая имеет приоритет."
+  },
+  "autoFillIdle": {
+    "message": "Вставьте ссылку Genius — попробуем определить название и исполнителя."
+  },
+  "autoFillLoading": {
+    "message": "Проверяю страницу Genius…"
+  },
+  "autoFillSuccess": {
+    "message": "Название и исполнитель взяты со страницы Genius. Их можно исправить вручную."
+  },
+  "autoFillFailed": {
+    "message": "Не удалось получить данные автоматически. Заполните поля вручную."
+  },
+  "autoFillInvalid": {
+    "message": "Нужна HTTPS-ссылка на genius.com или его поддомен."
+  },
+  "badgeUser": {
+    "message": "ваша"
+  },
+  "badgeBuiltin": {
+    "message": "встроенная"
+  },
+  "loading": {
+    "message": "Загружаю соответствия…"
+  },
+  "emptyArtistsTitle": {
+    "message": "Пока нет соответствий артистов"
+  },
+  "emptyArtistsText": {
+    "message": "Добавьте соответствие — и поиск песен этого артиста будет использовать имя Genius."
+  },
+  "emptySongsTitle": {
+    "message": "Пока нет соответствий песен"
+  },
+  "emptySongsText": {
+    "message": "Добавьте соответствие вручную или просто вставьте ссылку Genius."
+  },
+  "noSearchTitle": {
+    "message": "Ничего не найдено"
+  },
+  "noSearchText": {
+    "message": "Попробуйте изменить поисковый запрос."
+  },
+  "detailsArtistTitle": {
+    "message": "Соответствие артиста"
+  },
+  "detailsSongTitle": {
+    "message": "Соответствие песни"
+  },
+  "detailsSource": {
+    "message": "Источник"
+  },
+  "sourceUser": {
+    "message": "Ваша запись"
+  },
+  "sourceBuiltin": {
+    "message": "Встроенная база"
+  },
+  "confirmDeleteTitle": {
+    "message": "Удалить эту запись?"
+  },
+  "confirmDeleteText": {
+    "message": "Соответствие будет удалено из вашей базы. Отменить это действие нельзя."
+  },
+  "toastArtistAdded": {
+    "message": "Артист сохранён"
+  },
+  "toastArtistUpdated": {
+    "message": "Изменения сохранены"
+  },
+  "toastSongAdded": {
+    "message": "Песня сохранена"
+  },
+  "toastSongUpdated": {
+    "message": "Изменения сохранены"
+  },
+  "toastDeleted": {
+    "message": "Запись удалена"
+  },
+  "errorRequired": {
+    "message": "Заполните это поле."
+  },
+  "errorInvalidUrl": {
+    "message": "Нужна HTTPS-ссылка на genius.com или его поддомен."
+  },
+  "errorTooLong": {
+    "message": "Слишком длинное значение."
+  },
+  "errorDuplicate": {
+    "message": "Такая запись уже есть в вашей базе. Отредактируйте существующую."
+  },
+  "errorNotFound": {
+    "message": "Запись не найдена. Возможно, она уже удалена."
+  },
+  "errorSaveFailed": {
+    "message": "Не удалось сохранить изменения. Попробуйте ещё раз."
+  },
+  "errorGeneric": {
+    "message": "Что-то пошло не так. Попробуйте ещё раз."
   }
 }

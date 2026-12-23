@@ -6,7 +6,6 @@
   const TRACK_BUTTON_ID = "ymlyrics-track-button";
   const LOOKUP_MESSAGE = "ymlyrics:lookup";
   const ARTIST_LOOKUP_MESSAGE = "ymlyrics:lookup-artist";
-  const TRIGGER_MESSAGE = "ymlyrics:trigger";
   const MAX_FIELD_LENGTH = 180;
   const VIBE_MIN_WIDTH = 1000;
   const POLL_INTERVAL_MS = 900;
@@ -557,13 +556,6 @@
     observer.observe(document.documentElement, {
       childList: true,
       subtree: true,
-    });
-
-    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-      if (message?.type !== TRIGGER_MESSAGE) return false;
-      void requestLookup(controllers[0]);
-      sendResponse({ handled: true });
-      return false;
     });
 
     window.addEventListener("resize", scheduleReconcile, { passive: true });

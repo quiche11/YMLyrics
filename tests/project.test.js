@@ -16,9 +16,32 @@ test("manifest is a minimal Manifest V3 extension with versions in sync", () => 
   assert.equal(manifest.version, packageJson.version);
   assert.equal(manifest.default_locale, "en");
   assert.equal(manifest.background.type, "module");
-  assert.equal(manifest.permissions, undefined);
+  assert.deepEqual([...manifest.permissions].sort(), ["storage", "unlimitedStorage"]);
   assert.deepEqual(manifest.host_permissions, ["https://genius.com/*"]);
-  assert.equal(manifest.action.default_popup, undefined);
+  assert.equal(manifest.action.default_popup, "popup/popup.html");
+});
+
+test("popup, database, and built-in data files exist and built-in JSON is valid", () => {
+  const files = [
+    "popup/popup.html",
+    "popup/popup.css",
+    "popup/popup.js",
+    "src/mapping.js",
+    "src/genius-page.js",
+    "data/artists.json",
+    "data/songs.json",
+  ];
+  for (const file of files) {
+    assert.ok(existsSync(join(extensionDir, file)), file);
+  }
+
+  const artists = JSON.parse(readFileSync(join(extensionDir, "data/artists.json"), "utf8"));
+  const songs = JSON.parse(readFileSync(join(extensionDir, "data/songs.json"), "utf8"));
+  assert.ok(artists["рёбра.mp3"]);
+  assert.equal(artists["рёбра.mp3"].geniusName, "Mp3-rebramp3");
+  assert.equal(artists["рёбра.mp3"].geniusUrl, "https://genius.com/artists/Mp3-rebramp3");
+  assert.ok(songs["Кино|Группа крови"]);
+  assert.equal(songs["Кино|Группа крови"].geniusUrl, "https://genius.com/Kino-blood-type-lyrics");
 });
 
 test("content scripts only match Yandex Music domains and use the least access", () => {
@@ -40,6 +63,11 @@ test("all files referenced by the manifest exist", () => {
     ...Object.values(manifest.action.default_icon),
     ...manifest.content_scripts[0].js,
     ...manifest.content_scripts[0].css,
+    manifest.action.default_popup,
+    "popup/popup.css",
+    "popup/popup.js",
+    "data/artists.json",
+    "data/songs.json",
   ];
   for (const file of files) {
     assert.ok(existsSync(join(extensionDir, file)), file);
